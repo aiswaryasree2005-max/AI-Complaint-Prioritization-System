@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Home | Complaint AI{% endblock %}
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-7">
+        <h1 class="display-6 fw-bold mb-3">AI-Powered Complaint Prioritization</h1>
+        <p class="lead text-muted">
+            Submit a complaint by typing or speaking, and our AI assistant will
+            instantly summarize it, categorize it, assign a priority, and route
+            it to the right department.
+        </p>
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-primary btn-lg mt-2">
+                    <i class="bi bi-speedometer2"></i> Go to Dashboard
+                </a>
+            {% else %}
+                <a href="{% url 'submit_complaint' %}" class="btn btn-primary btn-lg mt-2">
+                    <i class="bi bi-mic-fill"></i> Submit a Complaint
+                </a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg mt-2">
+                <i class="bi bi-box-arrow-in-right"></i> Login to Get Started
+            </a>
+        {% endif %}
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-stars text-primary"></i> How it works</h5>
+                <ol class="mb-0 ps-3">
+                    <li class="mb-2">Type or speak your complaint.</li>
+                    <li class="mb-2">Our AI analyzes it with Google Gemini.</li>
+                    <li class="mb-2">It's automatically categorized and prioritized.</li>
+                    <li>An administrator reviews and resolves it.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

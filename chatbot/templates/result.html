@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Complaint Submitted | Complaint AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="alert alert-success d-flex align-items-center" role="alert">
+            <i class="bi bi-check-circle-fill fs-4 me-2"></i>
+            <div><strong>Complaint Submitted Successfully</strong></div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title mb-0">Complaint #{{ complaint.id }}</h5>
+                    <span class="badge {{ complaint.priority_badge_class }} fs-6">{{ complaint.priority }} priority</span>
+                </div>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Original Complaint</dt>
+                    <dd class="col-sm-9">{{ complaint.complaint_text }}</dd>
+
+                    <dt class="col-sm-3">AI Summary</dt>
+                    <dd class="col-sm-9">{{ complaint.summary }}</dd>
+
+                    <dt class="col-sm-3">Category</dt>
+                    <dd class="col-sm-9">{{ complaint.category }}</dd>
+
+                    <dt class="col-sm-3">Priority</dt>
+                    <dd class="col-sm-9"><span class="badge {{ complaint.priority_badge_class }}">{{ complaint.priority }}</span></dd>
+
+                    <dt class="col-sm-3">Reason</dt>
+                    <dd class="col-sm-9">{{ complaint.reason }}</dd>
+
+                    <dt class="col-sm-3">Department</dt>
+                    <dd class="col-sm-9">{{ complaint.department }}</dd>
+
+                    <dt class="col-sm-3">AI Message</dt>
+                    <dd class="col-sm-9">{{ complaint.response_message }}</dd>
+
+                    <dt class="col-sm-3">Status</dt>
+                    <dd class="col-sm-9"><span class="badge bg-secondary">{{ complaint.status }}</span></dd>
+                </dl>
+            </div>
+        </div>
+
+        <a href="{% url 'submit_complaint' %}" class="btn btn-outline-primary mt-3">
+            <i class="bi bi-plus-circle"></i> Submit Another Complaint
+        </a>
+    </div>
+</div>
+{% endblock %}
